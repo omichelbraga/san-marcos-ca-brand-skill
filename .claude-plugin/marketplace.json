@@ -1,0 +1,24 @@
+{
+  "name": "san-marcos-ca",
+  "owner": {
+    "name": "Michel Braga Guimaraes",
+    "url": "https://github.com/omichelbraga"
+  },
+  "metadata": {
+    "description": "Brand and document-system skills for the City of San Marcos, California.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "san-marcos-brand",
+      "source": "./plugins/san-marcos-brand",
+      "description": "Build or check City of San Marcos branded deliverables - HTML/CSS document systems, Word documents, PowerPoint decks and Excel workbooks. Carries the official palette, typography, logo art and layout rules.",
+      "version": "1.0.0",
+      "author": { "name": "Michel Braga Guimaraes" },
+      "homepage": "https://github.com/omichelbraga/san-marcos-ca-brand-skill",
+      "license": "MIT",
+      "keywords": ["brand", "design-system", "docx", "pptx", "xlsx", "css", "government", "san-marcos"],
+      "category": "productivity"
+    }
+  ]
+}

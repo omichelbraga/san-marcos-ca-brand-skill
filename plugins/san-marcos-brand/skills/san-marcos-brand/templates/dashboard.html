@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City of San Marcos — Dashboard</title>
+<link rel="stylesheet" href="../assets/logos.css">
+<link rel="stylesheet" href="../assets/sanmarcos.css">
+<style>
+  /* Page-local layout only. Anything reusable belongs in sanmarcos.css. */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sm-space-6); flex-wrap: wrap;
+    padding: var(--sm-space-4) var(--sm-space-6);
+    border-bottom: 3px solid var(--sm-deep-sky);
+  }
+  .bar-row { display: grid; grid-template-columns: 12rem 1fr 4rem;
+             align-items: center; gap: var(--sm-space-3);
+             margin-bottom: var(--sm-space-2); font-size: var(--sm-size-small); }
+  /* display:block matters -- a bare <span> is inline and would ignore height. */
+  .bar-track { display: block; background: var(--sm-shell); height: 1.15rem; }
+  .bar-fill  { display: block; height: 100%; background: var(--sm-deep-sky); }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="sm-logo sm-logo--color sm-logo--bare" role="img"
+       aria-label="City of San Marcos" style="height:2.25rem"></div>
+  <div style="text-align:right">
+    <p class="sm-eyebrow" style="margin:0">Information Technology</p>
+    <strong>Service Desk — Monthly</strong>
+  </div>
+</header>
+
+<main class="sm-container" style="padding-block:var(--sm-space-8)">
+
+  <h1>Service Desk Performance</h1>
+  <p style="color:var(--sm-text-muted)">Reporting period: 1–31 July 2026.
+     Source: HaloITSM. Updated nightly.</p>
+
+  <!-- KPI row. Accents rotate through the palette for visual separation; they
+       do NOT encode good/bad. Never use Pistachio-as-good / Paprika-as-bad
+       unless the legend says so explicitly. -->
+  <section class="sm-grid" aria-label="Key measures" style="margin-block:var(--sm-space-8)">
+    <div class="sm-stat">
+      <div class="sm-stat__value">1,284</div>
+      <div class="sm-stat__label">Tickets closed</div>
+    </div>
+    <div class="sm-stat sm-stat--poppy">
+      <div class="sm-stat__value">96%</div>
+      <div class="sm-stat__label">Met SLA</div>
+    </div>
+    <div class="sm-stat sm-stat--coastal">
+      <div class="sm-stat__value">3.2 h</div>
+      <div class="sm-stat__label">Median first response</div>
+    </div>
+    <div class="sm-stat sm-stat--violet">
+      <div class="sm-stat__value">4.6 / 5</div>
+      <div class="sm-stat__label">Satisfaction</div>
+    </div>
+  </section>
+
+  <div class="sm-grid" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
+
+    <section class="sm-card">
+      <h2 style="margin-top:0">Tickets by Category</h2>
+      <!-- Plain CSS bars: no charting library, prints reliably, and stays
+           readable when the stylesheet fails to load. -->
+      <div class="bar-row">
+        <span>Password / access</span>
+        <span class="bar-track"><span class="bar-fill" style="width:82%"></span></span>
+        <span class="sm-num">418</span>
+      </div>
+      <div class="bar-row">
+        <span>Hardware</span>
+        <span class="bar-track"><span class="bar-fill" style="width:61%;background:var(--sm-poppy)"></span></span>
+        <span class="sm-num">311</span>
+      </div>
+      <div class="bar-row">
+        <span>Network</span>
+        <span class="bar-track"><span class="bar-fill" style="width:54%;background:var(--sm-coastal)"></span></span>
+        <span class="sm-num">276</span>
+      </div>
+      <div class="bar-row">
+        <span>Applications</span>
+        <span class="bar-track"><span class="bar-fill" style="width:39%;background:var(--sm-violet)"></span></span>
+        <span class="sm-num">198</span>
+      </div>
+      <div class="bar-row">
+        <span>Other</span>
+        <span class="bar-track"><span class="bar-fill" style="width:25%;background:var(--sm-warm-gray)"></span></span>
+        <span class="sm-num">129</span>
+      </div>
+    </section>
+
+    <section class="sm-card">
+      <h2 style="margin-top:0">Open Items Needing Action</h2>
+      <div class="sm-scroll-x">
+        <table>
+          <thead>
+            <tr><th scope="col">Ticket</th><th scope="col">Summary</th>
+                <th scope="col" class="sm-num">Age</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>INC-4471</td><td>VPN drops for field staff</td><td class="sm-num">9 d</td></tr>
+            <tr><td>INC-4488</td><td>Plotter offline, Public Works</td><td class="sm-num">6 d</td></tr>
+            <tr><td>INC-4502</td><td>Permit portal timeout</td><td class="sm-num">4 d</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sm-callout sm-callout--caution" style="margin-top:var(--sm-space-4)">
+        <p style="margin:0">Three tickets are past the 5-day escalation
+        threshold and need an owner assigned this week.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="sm-footerbar">
+    <span>City of San Marcos, California</span>
+    <span>
+      1 Civic Center Drive <span class="sm-sep">|</span>
+      San Marcos, CA 92069 <span class="sm-sep">|</span>
+      760-744-1050
+    </span>
+    <a href="https://www.sanmarcosca.gov">www.sanmarcosca.gov</a>
+  </footer>
+
+</main>
+</body>
+</html>

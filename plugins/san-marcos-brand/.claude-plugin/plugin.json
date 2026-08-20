@@ -1,0 +1,13 @@
+{
+  "name": "san-marcos-brand",
+  "description": "City of San Marcos brand system: palette, typography, logo art, and build recipes for HTML/CSS, Word, PowerPoint and Excel deliverables.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Michel Braga Guimaraes",
+    "url": "https://github.com/omichelbraga"
+  },
+  "homepage": "https://github.com/omichelbraga/san-marcos-ca-brand-skill",
+  "repository": "https://github.com/omichelbraga/san-marcos-ca-brand-skill",
+  "license": "MIT",
+  "keywords": ["brand", "design-system", "docx", "pptx", "xlsx", "css", "government"]
+}

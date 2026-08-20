@@ -1,0 +1,473 @@
+/* ==========================================================================
+   City of San Marcos -- brand design system
+   Derived from the Brand Identity Guidelines (July 2020) and the City's
+   2025/26 Word and PowerPoint templates, so HTML output matches Office output.
+
+   Load order:
+       <link rel="stylesheet" href="logos.css">      <- base64 logo art
+       <link rel="stylesheet" href="sanmarcos.css">  <- this file
+   ...or inline both into a single <style> block for a self-contained file.
+
+   Everything here is self-contained except the webfont, which loads from
+   Google Fonts with a full system fallback stack.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* --------------------------------------------------------------- tokens -- */
+
+:root {
+  /* Primary */
+  --sm-deep-sky:   #005670;   /* PMS 7708 -- the workhorse. Headings, rules, bars. */
+  --sm-poppy:      #BA5826;   /* PMS 7584 -- accents, links, department names.     */
+
+  /* Secondary */
+  --sm-sunset:     #F1B434;   /* PMS 143  */
+  --sm-coastal:    #7FA9AE;   /* PMS 5493 */
+  --sm-violet:     #A2789C;   /* PMS 7654 */
+  --sm-pistachio:  #A9C47F;   /* PMS 577  */
+  --sm-warm-gray:  #CBC4BC;   /* PMS Warm Gray 2 */
+
+  /* Tertiary */
+  --sm-ocean:      #115E67;   /* PMS 5473 */
+  --sm-paprika:    #9E2A2B;   /* PMS 7628 */
+  --sm-rich-gray:  #A59C94;   /* PMS Warm Gray 6 */
+
+  /* Neutrals. --sm-shell matches theme slot lt2 in the Office templates. */
+  --sm-black:      #000000;
+  --sm-white:      #FFFFFF;
+  --sm-shell:      #E4E0DC;
+  --sm-ink:        #1A1A1A;   /* body text -- softer than pure black on screen */
+
+  /* Semantic aliases. Prefer these in components so a palette change is
+     one edit rather than a find-and-replace. */
+  --sm-text:            var(--sm-ink);
+  --sm-text-muted:      #55504B;
+  --sm-heading:         var(--sm-deep-sky);
+  --sm-link:            var(--sm-poppy);
+  --sm-rule:            var(--sm-warm-gray);
+  --sm-surface:         var(--sm-white);
+  --sm-surface-subtle:  var(--sm-shell);
+
+  /* Type. Source Sans 3 is the current release of Source Sans Pro; the Office
+     templates name "Source Sans Pro", so both are listed for local matching. */
+  --sm-font-sans: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui,
+                  -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sm-font-serif: "Source Serif 4", "Source Serif Pro", Georgia,
+                   "Times New Roman", serif;
+
+  /* Type scale, ported from the real Word styles so print output matches.
+     Word pt -> rem at a 16px root: 11pt body, 16/14/12pt headings. */
+  --sm-size-body:  1rem;       /* 11pt  */
+  --sm-size-small: 0.8125rem;  /*  9pt  */
+  --sm-size-h3:    1.125rem;   /* 12pt  */
+  --sm-size-h2:    1.3125rem;  /* 14pt  */
+  --sm-size-h1:    1.5rem;     /* 16pt  */
+  --sm-size-title: 2.75rem;    /* 44pt -- Big Title-Cover */
+
+  --sm-leading:      1.5;
+  --sm-leading-tight: 1.15;
+
+  /* Spacing + geometry */
+  --sm-space-1: 0.25rem;  --sm-space-2: 0.5rem;   --sm-space-3: 0.75rem;
+  --sm-space-4: 1rem;     --sm-space-6: 1.5rem;   --sm-space-8: 2rem;
+  --sm-space-12: 3rem;    --sm-space-16: 4rem;
+  --sm-measure: 68ch;          /* comfortable reading width */
+  --sm-radius: 2px;            /* the brand is square-ish; keep this restrained */
+  --sm-page-width: 8.5in;
+  --sm-page-margin: 1in;
+}
+
+/* ------------------------------------------------------------ base type -- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sm-font-sans);
+  font-size: var(--sm-size-body);
+  line-height: var(--sm-leading);
+  color: var(--sm-text);
+  background: var(--sm-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading ladder -- mirrors Heading 1-5 in the City Word templates exactly:
+   H1 Deep Sky caps / H2 Coastal caps / H3 Poppy caps / H4 Coastal italic /
+   H5 Poppy. All headings are Semibold and set in caps down to H3. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sm-font-sans);
+  font-weight: 600;
+  line-height: var(--sm-leading-tight);
+  margin: 0 0 var(--sm-space-3);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--sm-size-h1); color: var(--sm-deep-sky); text-transform: uppercase;
+     letter-spacing: 0.01em; margin-top: var(--sm-space-8); }
+h2 { font-size: var(--sm-size-h2); color: var(--sm-coastal); text-transform: uppercase;
+     letter-spacing: 0.01em; margin-top: var(--sm-space-6); }
+h3 { font-size: var(--sm-size-h3); color: var(--sm-poppy);   text-transform: uppercase;
+     letter-spacing: 0.02em; font-weight: 700; margin-top: var(--sm-space-6); }
+h4 { font-size: var(--sm-size-body); color: var(--sm-coastal); font-style: italic;
+     margin-top: var(--sm-space-4); }
+h5 { font-size: var(--sm-size-body); color: var(--sm-poppy); margin-top: var(--sm-space-4); }
+h6 { font-size: var(--sm-size-small); color: var(--sm-text-muted);
+     text-transform: uppercase; letter-spacing: 0.06em; }
+
+h1:first-child, h2:first-child, h3:first-child { margin-top: 0; }
+
+p, ul, ol, dl, blockquote, table, figure { margin: 0 0 var(--sm-space-4); }
+p { max-width: var(--sm-measure); }
+
+a { color: var(--sm-link); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--sm-deep-sky);
+  outline-offset: 2px;
+  border-radius: var(--sm-radius);
+}
+
+strong, b { font-weight: 600; }
+small { font-size: var(--sm-size-small); }
+
+ul, ol { padding-left: 1.35em; max-width: var(--sm-measure); }
+li { margin-bottom: var(--sm-space-2); }
+li::marker { color: var(--sm-poppy); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--sm-rule);
+  margin: var(--sm-space-8) 0;
+}
+
+blockquote {
+  margin-left: 0;
+  padding: var(--sm-space-2) 0 var(--sm-space-2) var(--sm-space-4);
+  border-left: 3px solid var(--sm-coastal);
+  color: var(--sm-text-muted);
+  max-width: var(--sm-measure);
+}
+
+/* Serif is the documented alternative for body copy (guidelines 2.9). Opt in
+   per-element rather than switching the whole document. */
+.sm-serif { font-family: var(--sm-font-serif); }
+
+/* -------------------------------------------------------------- layout --- */
+
+.sm-page {
+  max-width: var(--sm-page-width);
+  margin-inline: auto;
+  padding: var(--sm-page-margin);
+  background: var(--sm-surface);
+  position: relative;
+}
+
+.sm-container { max-width: 72rem; margin-inline: auto; padding-inline: var(--sm-space-6); }
+
+.sm-stack > * + * { margin-top: var(--sm-space-4); }
+.sm-grid {
+  display: grid;
+  gap: var(--sm-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+/* -------------------------------------------------------------- logo ----- */
+/* Clear space is HALF THE LOGO HEIGHT on every side (guidelines 2.3).
+   Nothing -- text, rules, other marks -- may enter that zone. */
+
+.sm-logo, .sm-smfd-badge { margin: calc(0.5 * 3rem); }
+.sm-logo--bare { margin: 0; }   /* only when the parent already reserves clear space */
+
+/* ------------------------------------------------------- compass marks --- */
+/* Approved standalone colours are warm gray and white (guidelines 2.10), and
+   using the compass alone needs Communications approval. Deliberately only
+   these two are provided -- see compass.svg to recolour under an approval. */
+
+:root {
+  --sm-compass-warmgray: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%20role%3D%22img%22%20aria-label%3D%22City%20of%20San%20Marcos%20compass%22%3E%20%3Cdefs%3E%20%3Cmask%20id%3D%22cwarmgray%22%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%22100%22%20fill%3D%22%23fff%22%2F%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2271.06%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.66%22%2F%3E%20%3Cpolygon%20points%3D%22198.80%2C100.00%20129.24%2C83.12%20145.18%2C54.82%20116.88%2C70.76%20100.00%2C1.20%2083.12%2C70.76%2054.82%2C54.82%2070.76%2C83.12%201.20%2C100.00%2070.76%2C116.88%2054.82%2C145.18%2083.12%2C129.24%20100.00%2C198.80%20116.88%2C129.24%20145.18%2C145.18%20129.24%2C116.88%22%20fill%3D%22%23000%22%2F%3E%20%3C%2Fmask%3E%20%3C%2Fdefs%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%22100%22%20fill%3D%22%23CBC4BC%22%20mask%3D%22url%28%23cwarmgray%29%22%2F%3E%20%3C%2Fsvg%3E");
+  --sm-compass-color:    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%20role%3D%22img%22%20aria-label%3D%22City%20of%20San%20Marcos%20compass%22%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%22100%22%20fill%3D%22%23005670%22%2F%3E%20%3Cg%3E%20%3Cpath%20d%3D%22M%20100%20100%20L%20168.73%20100.00%20A%2068.73%2068.73%200%200%200%20100.00%2031.27%20Z%22%20fill%3D%22%23A2789C%22%2F%3E%20%3Cpath%20d%3D%22M%20100%20100%20L%20100.00%2031.27%20A%2068.73%2068.73%200%200%200%2031.27%20100.00%20Z%22%20fill%3D%22%237FA9AE%22%2F%3E%20%3Cpath%20d%3D%22M%20100%20100%20L%2031.27%20100.00%20A%2068.73%2068.73%200%200%200%20100.00%20168.73%20Z%22%20fill%3D%22%23F1B434%22%2F%3E%20%3Cpath%20d%3D%22M%20100%20100%20L%20100.00%20168.73%20A%2068.73%2068.73%200%200%200%20168.73%20100.00%20Z%22%20fill%3D%22%23A9C47F%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2271.06%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224.66%22%2F%3E%20%3Cpolygon%20points%3D%22198.80%2C100.00%20129.24%2C83.12%20145.18%2C54.82%20116.88%2C70.76%20100.00%2C1.20%2083.12%2C70.76%2054.82%2C54.82%2070.76%2C83.12%201.20%2C100.00%2070.76%2C116.88%2054.82%2C145.18%2083.12%2C129.24%20100.00%2C198.80%20116.88%2C129.24%20145.18%2C145.18%20129.24%2C116.88%22%20fill%3D%22%23FFFFFF%22%2F%3E%20%3C%2Fsvg%3E");
+  --sm-compass-white:    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%20role%3D%22img%22%20aria-label%3D%22City%20of%20San%20Marcos%20compass%22%3E%20%3Cdefs%3E%20%3Cmask%20id%3D%22cwhite%22%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%22100%22%20fill%3D%22%23fff%22%2F%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2271.06%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.66%22%2F%3E%20%3Cpolygon%20points%3D%22198.80%2C100.00%20129.24%2C83.12%20145.18%2C54.82%20116.88%2C70.76%20100.00%2C1.20%2083.12%2C70.76%2054.82%2C54.82%2070.76%2C83.12%201.20%2C100.00%2070.76%2C116.88%2054.82%2C145.18%2083.12%2C129.24%20100.00%2C198.80%20116.88%2C129.24%20145.18%2C145.18%20129.24%2C116.88%22%20fill%3D%22%23000%22%2F%3E%20%3C%2Fmask%3E%20%3C%2Fdefs%3E%20%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%22100%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url%28%23cwhite%29%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.sm-compass {
+  display: inline-block;
+  aspect-ratio: 1;
+  width: 4rem;
+  background: var(--sm-compass-warmgray) no-repeat center / contain;
+}
+.sm-compass--white { background-image: var(--sm-compass-white); }
+/* Full colour. Permitted standalone "in some instances" (guidelines 2.10) and,
+   like any solo compass, needs Communications approval. Its star and ring are
+   opaque WHITE, so it needs a light background -- use --white on dark grounds. */
+.sm-compass--color { background-image: var(--sm-compass-color); }
+
+/* Half compass: bleeds off the LEFT edge only, so the right half shows. This
+   is the rule from guidelines 2.10 -- do not mirror it to the right edge. */
+.sm-halfcompass {
+  position: absolute;
+  left: 0;
+  /* Sits high on the page, behind the letterhead block, as in the printed
+     stationery. Override `top` to move it; keep `left: 0` and the -50%
+     translate so exactly half the mark shows. */
+  top: 22%;
+  translate: -50% -50%;
+  width: 12rem;
+  aspect-ratio: 1;
+  background: var(--sm-compass-warmgray) no-repeat center / contain;
+  pointer-events: none;
+  z-index: 0;
+}
+.sm-halfcompass--white { background-image: var(--sm-compass-white); }
+.sm-page > *:not(.sm-halfcompass) { position: relative; z-index: 1; }
+
+/* ---------------------------------------------------------- letterhead --- */
+
+.sm-letterhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sm-space-8);
+  padding-bottom: var(--sm-space-6);
+}
+
+/* Department / division name -- Poppy, semibold, right aligned. Matches the
+   `letterhead_rightsmallheader` style in the City .dotx. */
+.sm-dept {
+  font-weight: 600;
+  color: var(--sm-poppy);
+  text-align: right;
+  margin: 0;
+}
+
+.sm-letterhead__contact {
+  text-align: right;
+  font-size: var(--sm-size-small);
+  color: var(--sm-text-muted);
+  line-height: 1.4;
+}
+.sm-letterhead__contact a { color: var(--sm-deep-sky); font-weight: 600; }
+
+/* Footer contact bar -- the deep-sky/warm-gray band from the printed
+   letterhead. Pipe separators render in Poppy. */
+.sm-footerbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-space-2) var(--sm-space-6);
+  margin-top: var(--sm-space-12);
+  padding: var(--sm-space-3) var(--sm-space-4);
+  background: var(--sm-deep-sky);
+  color: var(--sm-white);
+  font-size: var(--sm-size-small);
+}
+.sm-footerbar a { color: var(--sm-white); text-decoration: none; font-weight: 600; }
+.sm-footerbar a:hover { text-decoration: underline; }
+.sm-sep { color: var(--sm-sunset); padding-inline: 0.4em; }
+
+/* --------------------------------------------------------------- cover --- */
+
+.sm-cover {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--sm-space-16) var(--sm-space-12);
+  background: var(--sm-deep-sky);
+  color: var(--sm-white);
+  overflow: hidden;
+}
+.sm-cover--photo { background: var(--sm-deep-sky) center / cover no-repeat; }
+/* Scrim keeps white type legible over photography. */
+.sm-cover--photo::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(0 86 112 / 0.15), rgb(0 86 112 / 0.85));
+}
+.sm-cover > * { position: relative; z-index: 1; }
+
+.sm-cover__title {          /* = Big Title-Cover, 44pt caps */
+  font-size: var(--sm-size-title);
+  line-height: 0.9;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: inherit;
+  margin: 0 0 var(--sm-space-4);
+}
+.sm-cover__subtitle {       /* = Cover-Subtitle, 22pt caps Poppy */
+  font-size: 1.375rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sm-sunset);
+  margin: 0;
+}
+/* On a white cover the subtitle reverts to Poppy, per the Word template. */
+.sm-cover--light { background: var(--sm-white); color: var(--sm-deep-sky); }
+.sm-cover--light .sm-cover__subtitle { color: var(--sm-poppy); }
+
+/* -------------------------------------------------------------- tables --- */
+/* Header row: white caps semibold on Deep Sky Blue -- the `Table Header`
+   style from the Word templates. */
+
+table { border-collapse: collapse; width: 100%; font-size: var(--sm-size-small); }
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  color: var(--sm-text-muted);
+  padding-bottom: var(--sm-space-2);
+}
+
+thead th {
+  background: var(--sm-deep-sky);
+  color: var(--sm-white);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  text-align: left;
+}
+
+th, td {
+  padding: var(--sm-space-2) var(--sm-space-3);
+  border-bottom: 1px solid var(--sm-rule);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--sm-shell) 45%, transparent); }
+tbody tr:last-child td { border-bottom: 2px solid var(--sm-deep-sky); }
+
+td.sm-num, th.sm-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------- components --- */
+
+.sm-callout {
+  padding: var(--sm-space-4);
+  border-left: 4px solid var(--sm-coastal);
+  background: color-mix(in srgb, var(--sm-coastal) 12%, var(--sm-white));
+  border-radius: 0 var(--sm-radius) var(--sm-radius) 0;
+}
+.sm-callout--action  { border-left-color: var(--sm-poppy);
+  background: color-mix(in srgb, var(--sm-poppy) 10%, var(--sm-white)); }
+.sm-callout--caution { border-left-color: var(--sm-sunset);
+  background: color-mix(in srgb, var(--sm-sunset) 16%, var(--sm-white)); }
+.sm-callout--good    { border-left-color: var(--sm-pistachio);
+  background: color-mix(in srgb, var(--sm-pistachio) 18%, var(--sm-white)); }
+.sm-callout > :last-child { margin-bottom: 0; }
+
+.sm-card {
+  padding: var(--sm-space-6);
+  background: var(--sm-white);
+  border: 1px solid var(--sm-rule);
+  border-top: 3px solid var(--sm-deep-sky);
+  border-radius: var(--sm-radius);
+}
+.sm-card > :last-child { margin-bottom: 0; }
+
+/* Stat tile. Rotate the accent across a row using the modifiers rather than
+   colouring by meaning -- these are brand accents, not a semantic scale. */
+.sm-stat { padding: var(--sm-space-4) 0; border-top: 3px solid var(--sm-deep-sky); }
+.sm-stat__value {
+  font-size: 2rem; font-weight: 700; line-height: 1;
+  color: var(--sm-deep-sky); font-variant-numeric: tabular-nums;
+}
+.sm-stat__label {
+  font-size: var(--sm-size-small); text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--sm-text-muted); margin-top: var(--sm-space-1);
+}
+.sm-stat--poppy    { border-top-color: var(--sm-poppy); }
+.sm-stat--poppy    .sm-stat__value { color: var(--sm-poppy); }
+.sm-stat--coastal  { border-top-color: var(--sm-coastal); }
+.sm-stat--coastal  .sm-stat__value { color: var(--sm-ocean); }
+.sm-stat--sunset   { border-top-color: var(--sm-sunset); }
+.sm-stat--violet   { border-top-color: var(--sm-violet); }
+.sm-stat--violet   .sm-stat__value { color: var(--sm-violet); }
+.sm-stat--pistachio{ border-top-color: var(--sm-pistachio); }
+
+.sm-btn {
+  display: inline-block;
+  padding: var(--sm-space-2) var(--sm-space-6);
+  background: var(--sm-deep-sky);
+  color: var(--sm-white);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--sm-deep-sky);
+  border-radius: var(--sm-radius);
+}
+.sm-btn:hover { background: var(--sm-ocean); border-color: var(--sm-ocean); }
+.sm-btn--secondary { background: transparent; color: var(--sm-deep-sky); }
+.sm-btn--secondary:hover { background: var(--sm-deep-sky); color: var(--sm-white); }
+
+.sm-eyebrow {
+  font-size: var(--sm-size-small);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--sm-poppy);
+  margin-bottom: var(--sm-space-2);
+}
+
+/* Categorical swatch helpers, in the documented palette order. */
+.sm-bg-deep-sky { background: var(--sm-deep-sky); color: var(--sm-white); }
+.sm-bg-poppy    { background: var(--sm-poppy);    color: var(--sm-white); }
+.sm-bg-coastal  { background: var(--sm-coastal);  color: var(--sm-ink); }
+.sm-bg-sunset   { background: var(--sm-sunset);   color: var(--sm-ink); }
+.sm-bg-violet   { background: var(--sm-violet);   color: var(--sm-white); }
+.sm-bg-pistachio{ background: var(--sm-pistachio);color: var(--sm-ink); }
+.sm-bg-shell    { background: var(--sm-shell);    color: var(--sm-ink); }
+
+/* Accessibility helper -- visible to screen readers only. */
+.sm-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* --------------------------------------------------------- responsive --- */
+
+@media (max-width: 40rem) {
+  :root { --sm-page-margin: 1.25rem; --sm-size-title: 2rem; }
+  .sm-letterhead { flex-direction: column; gap: var(--sm-space-4); }
+  .sm-dept, .sm-letterhead__contact { text-align: left; }
+  .sm-halfcompass { display: none; }   /* decorative; drop it on narrow screens */
+}
+
+/* Wide content must scroll inside its own box, never the page. */
+.sm-scroll-x { overflow-x: auto; max-width: 100%; }
+
+/* -------------------------------------------------------------- print --- */
+
+@media print {
+  @page { size: letter; margin: 0.75in 0.75in 0.9in; }
+
+  body { background: #fff; color: #000; font-size: 11pt; }
+
+  .sm-page { max-width: none; padding: 0; margin: 0; }
+
+  /* Force brand colour to survive the print pipeline. */
+  h1, h2, h3, h4, h5, thead th, .sm-footerbar, .sm-cover,
+  .sm-callout, .sm-stat__value, [class*="sm-bg-"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3, h4, h5 { break-after: avoid; }
+  table, figure, .sm-card, .sm-callout { break-inside: avoid; }
+  thead { display: table-header-group; }   /* repeat header on every page */
+
+  /* Print the destination of real links, but not of in-page anchors. */
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
+
+  .sm-no-print { display: none !important; }
+}
+
+/* ---------------------------------------------------- reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
